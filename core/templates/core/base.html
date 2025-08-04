@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+        
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@flaticon/font/css/flaticon.css">
+        <title>{% block title %}{% endblock %} | SMS</title>
+    </head>
+
+    <body>
+
+        <nav class="d-flex justify-content-between align-items-center px-4 py-4 border-bottom border-secondary">
+            
+            <a href="/" class="text-decoration-none text-reset fs-5 fw-semibold">
+                <img src="https://cdn-icons-png.flaticon.com/512/18890/18890024.png " alt="Money making icon" width="40" height="40">
+                Subscription Management System
+            </a>
+
+        {% if user.is_authenticated %}
+            <div class="d-flex gap-4">
+                <a class="btn btn-outline-info px-4 py-2" href="{% url 'my_subscription' %}" role="button">My Subscription</a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-outline-danger px-4 py-2">Logout</button>
+                </form>
+            </div>
+
+        {% else %}
+            <div class="d-flex gap-4">
+                <a class="btn btn-outline-info px-4 py-2" href="{% url 'login' %}" role="button">Log in</a>
+            
+                <a class="btn btn-outline-success px-4 py-2" href="{% url 'register' %}" role="button">Register</a>
+            </div>
+        {% endif %}    
+            
+        </nav>
+
+
+        <div class="px-4 pb-5 mb-5">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+
+        <footer class="bg-dark text-white py-3">
+            <div class="container text-center py-3">
+                <p class="mb-0">&copy; 2025 Oliul Islam Rian. All rights reserved.</p>
+            </div>
+        </footer>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+    </body>
+</html>

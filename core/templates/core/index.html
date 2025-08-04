@@ -1,0 +1,64 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Welcome{% endblock %}
+
+{% block content %}
+<style>
+    .card-hover {
+      transition: background-color .4s, box-shadow .4s, transform .4s;
+      will-change: transform, box-shadow, background-color;
+    }
+    .card-hover:hover{
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .15);
+        filter: brightness(95%);
+        transform: translateY(-.5rem);
+        transition: box-shadow .3s transform .3s;
+    }
+</style>
+
+
+<div class="container mb-4 py-5">
+    {% if user.is_authenticated %}
+    <h1 class="text-center mb-5">Welcome {{ user.username }}</h1>
+
+    {% else %}
+        <h1 class="text-center mb-5">Welcome to Subscription Management System</h1>
+    {% endif %}
+    
+    <div class="row gx-4 gy-4 pb-2">
+
+        <div class="col-md-4" style="height: 200px;">
+            <a href="{% url 'subscribers_list' %}" class="text-decoration-none text-reset">
+                <div class="card h-100 p-4 text-center shadow rounded border d-flex flex-column justify-content-center card-hover">
+                    <h5 class="card-title">Public Dashboard</h5>
+                    <p class="tex-muted">Browse global usage and overview without login</p>
+                </div>
+            </a>
+        </div>
+
+        
+        <div class="col-md-4" style="height: 200px;">
+            <a href="{% url 'plans' %}" class="text-decoration-none text-reset">
+                <div class="card h-100 p-4 text-center shadow rounded border d-flex flex-column justify-content-center card-hover">
+                    <h5 class="card-title">Subscription Plans</h5>
+                    <p class="tex-muted">Explore subscription tiers and pricing details</p>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4" style="height: 200px;">
+            <a href="{% url 'latest_rates' %}" class="text-decoration-none text-reset">
+                <div class="card h-100 p-4 text-center shadow rounded border d-flex flex-column justify-content-center card-hover">
+                    <h5 class="card-title">Exchange Rate</h5>
+                    <p class="tex-muted">Get up-to-date currency conversions</p>
+                </div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

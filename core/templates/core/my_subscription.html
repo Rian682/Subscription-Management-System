@@ -1,0 +1,46 @@
+{% extends "core/base.html" %}
+{% block title %}My Subscription{% endblock %}
+{% block content %}
+<div class="container py-5 mb-5" style="height: 380px;">
+  <h2 class="mb-4">My Subscription</h2>
+
+  {% if sub %}
+    <table class="table">
+      <tr><th>Plan</th>        <td>{{ sub.plan.name }}</td></tr>
+      <tr><th>Start Date</th>  <td>{{ sub.start_date|date:"Y-m-d H:i" }}</td></tr>
+      <tr><th>End Date</th>    <td>{{ sub.end_date|date:"Y-m-d H:i" }}</td></tr>
+      <tr><th>Days Left</th>   <td>{{ days_left }}</td></tr>
+      <tr><th>Status</th>      <td>{{ sub.get_status_display }}</td></tr>
+    </table>
+
+    {% if sub.status == 'active' %}
+      <form id="cancel-form" method="post" action="{% url 'cancel_subscription' sub.id %}">
+        {% csrf_token %}
+        <button id="cancel-btn" type="button" class="btn btn-danger">
+          Cancel
+        </button>
+      </form>
+    {% endif %}
+
+  {% else %}
+    <p>You do not have an active subscription.</p>
+  {% endif %}
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('cancel-btn');
+    if (!btn) return;
+    let asked = false;
+    btn.addEventListener('click', () => {
+      if (!asked) {
+        btn.textContent = 'Confirm?';
+        btn.classList.replace('btn-danger','btn-warning');
+        asked = true;
+      } else {
+        document.getElementById('cancel-form').submit();
+      }
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Plans{% endblock %}
+
+{% block content %}
+<style>
+    .card-hover {
+      transition: background-color .4s, box-shadow .4s, transform .4s;
+      will-change: transform, box-shadow, background-color;
+    }
+    .card-hover:hover {
+      filter: brightness(90%);
+      box-shadow: 0 1rem 2rem rgba(0,0,0,0.2);
+      transform: translateY(-1rem);
+    }
+</style>
+
+<div class="container mb-4 py-5">
+  <h1 class="text-center mb-5">Choose the plans according to your needs</h1>
+  <div class="row gx-4 gy-4">
+
+
+    <div class="col-md-4">
+      <a href="1/" class="text-decoration-none text-reset">
+
+        <div class="card bg-dark h-100 p-4 text-center text-light shadow rounded border d-flex flex-column justify-content-center card-hover">
+          <h3 class="card-title">Basic Plan</h3>
+          <p class="text-secondary">Access to core features</p>
+          <p><strong>Price: $9</strong></p>
+          <p><strong>Validity: 30 Days</strong></p>
+        </div>
+
+      </a>
+    </div>
+
+
+    <div class="col-md-4">
+      <a href="2/" class="text-decoration-none text-reset">
+
+        <div class="card bg-success h-100 p-4 text-center text-light shadow rounded border d-flex flex-column justify-content-center card-hover">
+          <h3 class="card-title">Standard Plan</h3>
+          <p class="text-muted">Core + Priority support & analytics</p>
+          <p><strong>Price: $19</strong></p>
+          <p><strong>Validity: 40 Days</strong></p>
+        </div>
+
+      </a>
+    </div>
+
+    
+    <div class="col-md-4">
+      <a href="3/" class="text-decoration-none text-reset">
+
+        <div class="card bg-warning h-100 p-4 text-center shadow rounded border d-flex flex-column justify-content-center card-hover">
+          <h3 class="card-title">Premium Plan</h3>
+          <p class="text-muted">All features + team access & integrations</p>
+          <p><strong>Price: $39</strong></p>
+          <p><strong>Validity: 45 Days</strong></p>
+        </div>
+
+      </a>
+    </div>
+
+
+  </div>
+</div>
+{% endblock %}

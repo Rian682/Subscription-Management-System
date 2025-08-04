@@ -1,0 +1,23 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+env/
+venv/
+.venv/
+
+# SQLite database
+db.sqlite3
+
+# Django static and media
+/static/
+/media/
+staticfiles/
+
+# Celery beat schedule file
+celerybeat-schedule
+
+# IDE settings
+.vscode/
+.idea/
